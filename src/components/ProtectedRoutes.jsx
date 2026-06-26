@@ -1,9 +1,14 @@
-import React from 'react'
+import React from "react";
+import { Navigate } from "react-router-dom";
 
-const ProtectedRoutes = () => {
-  return (
-    <div>ProtectedRoutes</div>
-  )
-}
+const ProtectedRoutes = ({ children }) => {
+  const user = localStorage.getItem("user");
 
-export default ProtectedRoutes
+  if (!user) {
+    return <Navigate to="/" />;
+  }
+
+  return children;
+};
+
+export default ProtectedRoutes;

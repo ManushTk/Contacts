@@ -2,11 +2,14 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const Home = () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+  const userName = user?.name;
   return (
     <div className="min-h-[80vh] flex items-center justify-center bg-slate-100 px-4">
       <div className="text-center max-w-2xl">
         <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-          Welcome to <span className="text-blue-600">Contacts App</span>
+          Hai👋 {userName} Welcome to{" "}
+          <span className="text-blue-600">Contacts App</span>
         </h1>
 
         <p className="text-gray-600 text-lg mb-8">

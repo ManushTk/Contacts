@@ -90,7 +90,7 @@ const FavouriteContacts = () => {
                 onClick={() => removeFavorite(contact)}
                 className="mt-5 w-full bg-red-600 text-white py-2 rounded-lg hover:bg-red-700 transition"
               >
-                Remove Favorite
+                Remove
               </button>
             </div>
           );

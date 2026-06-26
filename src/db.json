@@ -6,6 +6,20 @@
       "phone": "8188188818",
       "favorite": true,
       "id": "31nkkEhM-3Y"
+    },
+    {
+      "name": "user1",
+      "email": "user@gmail.com",
+      "phone": "user",
+      "favorite": false,
+      "id": "r8IQ3VxP9hE"
+    },
+    {
+      "name": "user2",
+      "email": "user@gmail.com",
+      "phone": "82882828",
+      "favorite": false,
+      "id": "pGmzuK8eTY8"
     }
   ],
   "users": [
@@ -29,6 +43,12 @@
       "email": "tkmanush1@gmail.com",
       "password": "gfds",
       "id": "Gr2kXpEfUzs"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "password": "manush",
+      "id": "UWCKwVOY9Ao"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

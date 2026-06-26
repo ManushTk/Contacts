@@ -15,14 +15,30 @@ const Signup = () => {
 
   const formData = async (data) => {
     try {
-      await usersApi.post("/", data);
+      // GET EXISTING USERS
+      const res = await usersApi.get("");
 
-      alert("Registration successful!");
+      const existingUser = res.data.find((item) => item.email === data.email);
+
+      // CHECK EMAIL EXISTS
+      if (existingUser) {
+        alert("Email already exists ❌");
+        return;
+      }
+
+      // CREATE USER
+      const newUser = await usersApi.post("/", data);
+
+      // STORE USER IN LOCAL STORAGE
+      localStorage.setItem("user", JSON.stringify(newUser.data));
       reset();
+      alert("new user created successfull..");
+
       navigate("/home");
     } catch (error) {
       console.log(error);
-      alert("Something went wrong!");
+
+      alert("Something went wrong");
     }
   };
 

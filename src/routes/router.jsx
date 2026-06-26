@@ -6,12 +6,13 @@ import Home from "../pages/Home";
 import AddContacts from "../pages/AddContacts";
 import Contacts from "../pages/Contacts";
 import FavouriteContacts from "../pages/FavouriteContacts";
+import ProtectedRoutes from "../components/ProtectedRoutes";
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    children:
-      [{
+    children: [
+      {
         index: true,
         element: <Login />,
       },
@@ -21,20 +22,37 @@ const router = createBrowserRouter([
       },
       {
         path: "home",
-        element: <Home />,
+        element: (
+          <ProtectedRoutes>
+            <Home />
+          </ProtectedRoutes>
+        ),
       },
       {
         path: "contacts",
-        element: <Contacts />,
+        element: (
+          <ProtectedRoutes>
+            <Contacts />
+          </ProtectedRoutes>
+        ),
       },
       {
         path: "fovourite-contacts",
-        element: <FavouriteContacts />,
+        element: (
+          <ProtectedRoutes>
+            <FavouriteContacts />
+          </ProtectedRoutes>
+        ),
       },
       {
         path: "add-contacts",
-        element: <AddContacts />,
-      }],
+        element: (
+          <ProtectedRoutes>
+            <AddContacts />
+          </ProtectedRoutes>
+        ),
+      },
+    ],
   },
 ]);
 
