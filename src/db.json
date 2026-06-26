@@ -1,0 +1,32 @@
+{
+  "Contacts": [
+    {
+      "id": "w5UeSml6nUA"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "phone": "7034947035",
+      "id": "WV_-ypkKq1o"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "phone": "7034947035",
+      "id": "CdX2mx_YxFg"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "phone": "7034947035",
+      "id": "BoR__x3VB4U"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "phone": "7034947035",
+      "id": "MC2gcfM0z3A"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

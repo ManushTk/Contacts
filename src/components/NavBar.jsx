@@ -13,29 +13,24 @@ const Navbar = () => {
 
           <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
             <Link to={"home"}>
-              <a href="#" className="text-white hover:text-blue-400 transition">
-                Home
-              </a>
+              <p className="text-white hover:text-blue-400 transition">Home</p>
             </Link>
 
             <Link to={"contacts"}>
-              <a href="#" className="text-white hover:text-blue-400 transition">
+              <p className="text-white hover:text-blue-400 transition">
                 Contacts
-              </a>
+              </p>
             </Link>
             <Link to={"fovourite-contacts"}>
-              <a href="#" className="text-white hover:text-blue-400 transition">
+              <p className="text-white hover:text-blue-400 transition">
                 ⭐ Favorites
-              </a>
+              </p>
             </Link>
 
             <Link to={"add-contacts"}>
-              <a
-                href="#"
-                className="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition"
-              >
+              <p className="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
                 + Add Contact
-              </a>
+              </p>
             </Link>
           </div>
         </div>
