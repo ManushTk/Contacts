@@ -21,6 +21,13 @@ const Contacts = () => {
     });
     setContacts(newData);
   };
+  const toggleFavorite = async (contact) => {
+    await contactsApi.patch(`/${contact.id}`, {
+      favorite: !contact.favorite,
+    });
+
+    getData();
+  };
 
   useEffect(() => {
     getData();
@@ -36,15 +43,17 @@ const Contacts = () => {
             No Contacts Found
           </h1>
 
-          <p className="text-gray-600">
+          <p className="text-gray-600 mb-4">
             You haven't saved any contacts yet.
             <br />
-            <Link to={"/add-contacts"}>
-              <p className="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
-                Add your first contact to get started.
-              </p>
-            </Link>
           </p>
+
+          <Link
+            to="/add-contacts"
+            className="inline-block bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition"
+          >
+            Add your first contact
+          </Link>
         </div>
       </div>
     );
@@ -92,8 +101,11 @@ const Contacts = () => {
                   Delete
                 </button>
 
-                <button className="bg-yellow-700 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition">
-                  ⭐ Favorite
+                <button
+                  onClick={() => toggleFavorite(contact)}
+                  className="bg-yellow-700 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition"
+                >
+                  {contact.favorite ? "⭐ Favorited" : "☆ Favorite"}
                 </button>
               </div>
             </div>

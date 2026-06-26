@@ -14,10 +14,16 @@ const AddContacts = () => {
   const navigate = useNavigate();
 
   const formData = async (data) => {
-    await contactsApi.post("/", data);
+    // for favourite contact
+    const newContact = {
+      ...data,
+      favorite: false,
+    };
+
+    await contactsApi.post("/", newContact);
     alert("Contact successfully saved...");
     reset();
-    navigate('/contacts');
+    navigate("/contacts");
   };
 
   return (

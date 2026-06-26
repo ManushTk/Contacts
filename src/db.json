@@ -1,10 +1,11 @@
 {
   "Contacts": [
     {
-      "name": "User",
+      "name": "user",
       "email": "user@gmail.com",
-      "phone": "1234567898",
-      "id": "9FrpqlKE6_I"
+      "phone": "8188188818",
+      "favorite": true,
+      "id": "31nkkEhM-3Y"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
