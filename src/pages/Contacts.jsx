@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { contactsApi } from "../servises/api";
+import { Link } from "react-router-dom";
 
 const Contacts = () => {
   const [contacts, setContacts] = useState([]);
@@ -13,9 +14,41 @@ const Contacts = () => {
     }
   };
 
+  const dlt = async (id) => {
+    await contactsApi.delete(`/${id}`);
+    const newData = contacts.filter((contact) => {
+      return id != contact.id;
+    });
+    setContacts(newData);
+  };
+
   useEffect(() => {
     getData();
   }, []);
+
+  if (contacts.length === 0) {
+    return (
+      <div className="min-h-[70vh] flex items-center justify-center px-4">
+        <div className="bg-white shadow-lg rounded-xl p-8 text-center max-w-md">
+          <div className="text-6xl mb-4">📇</div>
+
+          <h1 className="text-2xl font-bold text-slate-900 mb-2">
+            No Contacts Found
+          </h1>
+
+          <p className="text-gray-600">
+            You haven't saved any contacts yet.
+            <br />
+            <Link to={"/add-contacts"}>
+              <p className="bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 transition">
+                Add your first contact to get started.
+              </p>
+            </Link>
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-slate-100 py-10 px-4">
       <h1 className="text-3xl font-bold text-center text-slate-900 mb-8">
@@ -50,7 +83,12 @@ const Contacts = () => {
               </p>
 
               <div className="flex justify-between mt-6">
-                <button className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition">
+                <button
+                  onClick={() => {
+                    dlt(id);
+                  }}
+                  className="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition"
+                >
                   Delete
                 </button>
 

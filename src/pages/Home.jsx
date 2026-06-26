@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Home = () => {
   return (
@@ -9,18 +10,24 @@ const Home = () => {
         </h1>
 
         <p className="text-gray-600 text-lg mb-8">
-          Organize, manage, and access your contacts effortlessly.
-          Keep your favorite contacts just a click away.
+          Organize, manage, and access your contacts effortlessly. Keep your
+          favorite contacts just a click away.
         </p>
 
         <div className="flex flex-wrap justify-center gap-4">
-          <button className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition">
-            View Contacts
-          </button>
+          <Link to={"/contacts"}>
+            {" "}
+            <button className="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800 transition">
+              View Contacts
+            </button>
+          </Link>
 
-          <button className="border-2 border-blue-700 text-blue-700 px-6 py-3 rounded-lg hover:bg-blue-700 hover:text-white transition">
-            Add Contact
-          </button>
+          <Link to={"/add-contacts"}>
+            {" "}
+            <button className="border-2 border-blue-700 text-blue-700 px-6 py-3 rounded-lg hover:bg-blue-700 hover:text-white transition">
+              Add Contact
+            </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">

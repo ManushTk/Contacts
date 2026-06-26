@@ -17,7 +17,7 @@ const AddContacts = () => {
     await contactsApi.post("/", data);
     alert("Contact successfully saved...");
     reset();
-    navigate(-2);
+    navigate('/contacts');
   };
 
   return (
