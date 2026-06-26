@@ -1,11 +1,34 @@
 {
-  "Contacts": [
+  "contacts": [
     {
       "name": "user",
       "email": "user@gmail.com",
       "phone": "8188188818",
       "favorite": true,
       "id": "31nkkEhM-3Y"
+    }
+  ],
+  "users": [
+    {
+      "id": "dxzafUQyV44"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "password": "fdsa",
+      "id": "aE9mMDNn1Pk"
+    },
+    {
+      "name": "Manush Tk",
+      "email": "tkmanush1@gmail.com",
+      "password": "hai",
+      "id": "PoSy8O4SD14"
+    },
+    {
+      "name": "Manush",
+      "email": "tkmanush1@gmail.com",
+      "password": "gfds",
+      "id": "Gr2kXpEfUzs"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
