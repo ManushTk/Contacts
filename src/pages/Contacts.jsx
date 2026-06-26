@@ -1,16 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { contactsApi } from "../servises/api";
 import { Link } from "react-router-dom";
+import Loading from "../components/Loading";
 
 const Contacts = () => {
   const [contacts, setContacts] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const getData = async () => {
     try {
+      setLoading(true);
       const res = await contactsApi.get();
       setContacts(res.data);
     } catch (err) {
       console.log("something went wrong...", err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -32,6 +37,10 @@ const Contacts = () => {
   useEffect(() => {
     getData();
   }, []);
+
+  if (loading === true) {
+    return <Loading />;
+  }
 
   if (contacts.length === 0) {
     return (

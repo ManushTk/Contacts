@@ -1,12 +1,22 @@
 import React, { useEffect, useState } from "react";
 import { contactsApi } from "../servises/api";
+import Loading from "../components/Loading";
 
 const FavouriteContacts = () => {
   const [contacts, setContacts] = useState([]);
+  const [loading, setLoading] = useState(false);
 
   const getData = async () => {
-    const res = await contactsApi.get();
-    setContacts(res.data);
+    try {
+      setLoading(true);
+
+      const res = await contactsApi.get();
+      setContacts(res.data);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   //get only favorite contacts..
@@ -14,18 +24,26 @@ const FavouriteContacts = () => {
 
   const removeFavorite = async (contact) => {
     try {
+      setLoading(true);
+
       await contactsApi.patch(`/${contact.id}`, {
         favorite: false,
       });
 
-      getData();
+      await getData();
     } catch (error) {
       console.log(error);
+    } finally {
+      setLoading(false);
     }
   };
   useEffect(() => {
     getData();
   }, []);
+
+  if (loading === true) {
+    return <Loading />;
+  }
 
   if (favoriteContacts.length === 0) {
     return (
